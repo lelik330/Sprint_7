@@ -5,7 +5,6 @@ class StatusCode:
     NOT_FOUND = 404
     CONFLICT = 409
 
-
 class CourierMessages:
     DUPLICATE_LOGIN = "Этот логин уже используется. Попробуйте другой."
     CREATE_REQUIRED_FIELD = "Недостаточно данных для создания учетной записи"
