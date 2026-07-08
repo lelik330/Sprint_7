@@ -3,7 +3,6 @@ import pytest
 from helpers import generate_courier_body
 from methods.courier_methods import CourierMethods
 
-
 @pytest.fixture
 def courier():
     body = generate_courier_body()
