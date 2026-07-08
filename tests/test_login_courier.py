@@ -40,7 +40,8 @@ class TestLoginCourier:
 
         response = CourierMethods.login_courier(body)
 
-        assert response.status_code == StatusCode.GATEWAY_TIMEOUT
+        assert response.status_code == StatusCode.BAD_REQUEST
+        assert response.json()["mesage"] == CourierMessages.LOGIN_REQUIRED_FIELD
 
     @pytest.mark.parametrize("field, value", [
         ("login", "wrong_login"),

@@ -1,18 +1,18 @@
 import pytest
 
-from helpers import register_new_courier_and_return_login_password
+from helpers import generate_courier_body
 from methods.courier_methods import CourierMethods
 
 
 @pytest.fixture
 def courier():
-    login, password, first_name = register_new_courier_and_return_login_password()
+    body = generate_courier_body()
+    CourierMethods.create_courier(body)
 
-    yield {
-        "login": login,
-        "password": password,
-        "firstName": first_name
-    }
+    yield body
 
-    courier_id = CourierMethods.get_courier_id(login, password)
+    courier_id = CourierMethods.get_courier_id(
+        body["login"],
+        body["password"]
+    )
     CourierMethods.delete_courier(courier_id)
