@@ -3,7 +3,6 @@ import allure
 from methods.base_methods import BaseMethods
 from urls import Urls
 
-
 class CourierMethods:
 
     @staticmethod
